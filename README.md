@@ -1,1 +1,1 @@
-# Dionisgr.github.io
+Сайт разработчика Dionisgr (Igor Eremin). Здесь публикуются служебные файлы для мобильных приложений (app-ads.txt).
