@@ -1,184 +1,3 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dionisgr — Игорь Ерёмин | Разработчик мобильных игр</title>
-<meta name="description" content="Сайт разработчика Dionisgr (Игорь Ерёмин). Служебные файлы app-ads.txt и выпущенные мобильные игры.">
-<style>
-  :root {
-    --bg: #0f1220;
-    --card: #1d2238;
-    --card-hover: #252b45;
-    --text: #e8eaf6;
-    --muted: #9aa0b8;
-    --accent: #7c5cff;
-    --accent-2: #4dd0e1;
-    --gold: #ffc857;
-    --border: rgba(255,255,255,.08);
-    --radius: 18px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(124,92,255,.22), transparent 60%),
-      radial-gradient(900px 500px at -10% 110%, rgba(77,208,225,.15), transparent 60%),
-      var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-    padding: 32px 16px 64px;
-  }
-  .wrap { max-width: 1080px; margin: 0 auto; }
-
-  header {
-    display: flex; align-items: center; gap: 20px;
-    flex-wrap: wrap; margin-bottom: 40px;
-  }
-  .avatar {
-    width: 76px; height: 76px; border-radius: 22px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center;
-    font-size: 30px; font-weight: 800; color: #fff;
-    box-shadow: 0 10px 30px rgba(124,92,255,.35);
-    flex-shrink: 0;
-  }
-  .brand h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -.5px; }
-  .brand h1 span {
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .brand p { color: var(--muted); font-size: 1rem; }
-
-  .section-title {
-    display: flex; align-items: center; gap: 12px;
-    font-size: 1.15rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 1.5px; color: var(--muted); margin: 48px 0 20px;
-  }
-  .section-title::after {
-    content: ""; flex: 1; height: 1px;
-    background: linear-gradient(90deg, var(--border), transparent);
-  }
-
-  .info-banner {
-    background: linear-gradient(135deg, rgba(124,92,255,.14), rgba(77,208,225,.08));
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px 24px; display: flex; align-items: center; gap: 16px;
-    font-size: .98rem;
-  }
-  .info-banner .icon { font-size: 1.6rem; flex-shrink: 0; }
-  .info-banner code {
-    background: rgba(255,255,255,.08); padding: 2px 8px; border-radius: 6px;
-    font-family: 'Consolas', monospace; color: var(--accent-2); font-size: .9em;
-  }
-  .info-banner a { color: var(--accent-2); text-decoration: none; }
-  .info-banner a:hover { text-decoration: underline; }
-
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 24px;
-    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
-    position: relative; overflow: hidden;
-    display: flex; flex-direction: column;
-  }
-  .card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    opacity: 0; transition: opacity .25s ease;
-  }
-  .card:hover {
-    transform: translateY(-4px); background: var(--card-hover);
-    box-shadow: 0 18px 40px rgba(0,0,0,.35);
-  }
-  .card:hover::before { opacity: 1; }
-  .card-head {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; margin-bottom: 12px;
-  }
-  .card h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
-  .version {
-    font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-    background: rgba(124,92,255,.2); color: #b9a6ff; white-space: nowrap; flex-shrink: 0;
-  }
-  .card p { color: var(--muted); font-size: .95rem; margin-bottom: 16px; flex-grow: 1; }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .tag {
-    font-size: .78rem; padding: 4px 10px; border-radius: 999px;
-    background: rgba(255,255,255,.06); color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .status {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: .85rem; font-weight: 600; padding: 8px 14px;
-    border-radius: 10px; align-self: flex-start;
-  }
-  .status.moderation {
-    background: rgba(255,200,87,.12); color: var(--gold);
-    border: 1px solid rgba(255,200,87,.25);
-  }
-  .status.moderation .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--gold); animation: pulse 1.6s infinite;
-  }
-  .status.soon {
-    background: rgba(124,92,255,.15); color: #b9a6ff;
-    border: 1px solid rgba(124,92,255,.3);
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: .4; transform: scale(1.3); }
-  }
-
-  .update-note {
-    margin-top: 16px; padding: 12px 14px; border-radius: 12px;
-    background: rgba(77,208,225,.08); border: 1px dashed rgba(77,208,225,.3);
-    font-size: .88rem; color: #a8e6ef;
-  }
-  .update-note strong { color: var(--accent-2); }
-
-  footer {
-    margin-top: 64px; text-align: center; color: var(--muted);
-    font-size: .85rem; padding-top: 24px; border-top: 1px solid var(--border);
-  }
-  footer a { color: var(--accent-2); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 520px) {
-    header { justify-content: center; text-align: center; }
-    .brand h1 { font-size: 1.5rem; }
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <div class="avatar">DE</div>
-    <div class="brand">
-      <h1>Dionisgr — <span>Игорь Ерёмин</span></h1>
-      <p>Разработчик мобильных игр и текстовых квестов</p>
-    </div>
-  </header>
-
-  <div class="info-banner">
-    <span class="icon">📄</span>
-    <div>
-      Здесь публикуются служебные файлы для мобильных приложений —
-      <a href="app-ads.txt">app-ads.txt</a>.
-    </div>
-  </div>
-
-  <h2 class="section-title">🎮 Выпущенные игры</h2>
-
-  <div class="grid">
-
     <article class="card">
       <div class="card-head">
         <h3>«Хранительница историй»</h3>
@@ -187,48 +6,24 @@
       <div class="tags">
         <span class="tag">Текстовый квест</span>
         <span class="tag">15 глав</span>
+        <span class="tag">Бесплатно</span>
       </div>
       <p>
-        Атмосферный текстовый квест. Уже доступно 15 глав —
-        и история продолжается.
+        Уютный текстовый квест в атмосфере старой библиотеки. Вы играете за
+        Елену, молодого библиотекаря, которая обнаруживает, что книги в её
+        хранилище — настоящие порталы в прошлое. Познавательные истории,
+        головоломки и коллекция знаний.
       </p>
       <div class="update-note">
         <strong>Скоро v1.2:</strong> будут добавлены главы 16–20
         и новые головоломки.
       </div>
-      <div class="status moderation" style="margin-top:16px;">
-        <span class="dot"></span> На модерации RuStore
+      <div class="status" style="margin-top:16px; background: rgba(77,208,225,.12); color: var(--accent-2); border: 1px solid rgba(77,208,225,.3);">
+        ✅ Опубликовано в RuStore
       </div>
+      <a href="https://www.rustore.ru/catalog/app/ru.diopc.libraryquest"
+         target="_blank" rel="noopener"
+         class="store-link">
+        Смотреть в RuStore →
+      </a>
     </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h3>«Скуф-Квест: Неделя Выживания»</h3>
-        <span class="version">NEW</span>
-      </div>
-      <div class="tags">
-        <span class="tag">Текстовый квест</span>
-        <span class="tag">Юмор 40+</span>
-        <span class="tag">7 дней</span>
-      </div>
-      <p>
-        Текстовый квест про семь дней без жены. Юмор 40+,
-        бытовые ситуации и неожиданные повороты.
-      </p>
-      <div class="status soon" style="margin-top:16px;">
-        🎉 Скоро премьера
-      </div>
-      <div class="status moderation" style="margin-top:10px;">
-        <span class="dot"></span> На модерации RuStore
-      </div>
-    </article>
-
-  </div>
-
-  <footer>
-    © Dionisgr (Игорь Ерёмин) · Служебные файлы для мобильных приложений
-  </footer>
-
-</div>
-</body>
-</html>
