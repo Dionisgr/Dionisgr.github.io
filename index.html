@@ -151,12 +151,31 @@
     box-shadow: 0 10px 24px rgba(124,92,255,.35);
   }
 
+  .privacy-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: .85rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255,255,255,.2);
+    align-self: flex-start;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .privacy-link:hover {
+    color: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+
   footer {
     margin-top: 64px; text-align: center; color: var(--muted);
     font-size: .85rem; padding-top: 24px; border-top: 1px solid var(--border);
   }
   footer a { color: var(--accent-2); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
+  .footer-links {
+    display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
 
   @media (max-width: 520px) {
     header { justify-content: center; text-align: center; }
@@ -207,6 +226,10 @@
          class="store-link">
         Смотреть в RuStore →
       </a>
+      <a href="liberty_privacy.html" target="_blank" rel="noopener"
+         class="privacy-link">
+        Политика конфиденциальности
+      </a>
     </article>
 
     <article class="card">
@@ -229,11 +252,23 @@
       <div class="status moderation" style="margin-top:10px;">
         <span class="dot"></span> На модерации RuStore
       </div>
+      <a href="Skuf_privacy.html" target="_blank" rel="noopener"
+         class="privacy-link">
+        Политика конфиденциальности
+      </a>
     </article>
 
   </div>
 
   <footer>
+    <div class="footer-links">
+      <a href="Skuf_privacy.html" target="_blank" rel="noopener">
+        Политика конфиденциальности «Скуф-Квест»
+      </a>
+      <a href="liberty_privacy.html" target="_blank" rel="noopener">
+        Политика конфиденциальности «Хранительница историй»
+      </a>
+    </div>
     © Игорь Ерёмин · Разработка мобильных игр
   </footer>
 
